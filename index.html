@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090b12;color:#f5f5f7;
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+  padding:20px;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #252838;
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.tag{color:#9298aa;font-size:12px}
+main{max-width:750px;margin:auto;padding:35px 18px}
+h1{font-size:36px;margin-bottom:8px}
+.sub{color:#9ca3af;line-height:1.6}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.tool{
+  padding:18px;background:#151927;border:1px solid #292e40;
+  border-radius:14px;color:white;
+}
+.tool b{display:block;margin-bottom:7px}
+.tool span{font-size:12px;color:#9ca3af}
+.chat{
+  background:#151927;border:1px solid #292e40;
+  border-radius:18px;padding:18px;
+}
+#messages{min-height:130px;max-height:300px;overflow:auto}
+.msg{padding:12px;margin:9px 0;border-radius:12px;line-height:1.5}
+.bot{background:#252b3b}
+.user{background:#44327c;margin-left:25px}
+form{display:flex;gap:8px;margin-top:15px}
+input{
+  flex:1;min-width:0;background:#090d18;color:white;
+  border:1px solid #353b50;border-radius:12px;
+  padding:14px;font-size:15px;
+}
+button{
+  border:0;border-radius:12px;padding:0 18px;
+  background:#8b5cf6;color:white;font-weight:bold;
+}
+footer{text-align:center;color:#777f91;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ NOVA AI</div>
+  <div class="tag">YOUR AI WORKSPACE</div>
+</header>
+<main>
+  <h1>Meet NOVA AI.</h1>
+  <p class="sub">One workspace. Multiple AI tools. Endless possibilities.</p>
+
+  <div class="tools">
+    <div class="tool"><b>💬 AI Chat</b><span>Ask anything</span></div>
+    <div class="tool"><b>🎨 Image AI</b><span>Create images</span></div>
+    <div class="tool"><b>💻 AI Coding</b><span>Build and learn</span></div>
+    <div class="tool"><b>⚡ Automation</b><span>Automate tasks</span></div>
+  </div>
+
+  <section class="chat">
+    <b>💬 Chat with NOVA</b>
+    <div id="messages">
+      <div class="msg bot">Hello! I'm NOVA. Your AI journey starts here. ✨</div>
+    </div>
+    <form id="chatForm">
+      <input id="prompt" placeholder="Ask NOVA something..." required>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+<footer>© 2026 NOVA AI · Open-source project</footer>
+<script>
+const form=document.getElementById("chatForm");
+const input=document.getElementById("prompt");
+const messages=document.getElementById("messages");
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const question=input.value.trim();
+  if(!question)return;
+
+  const user=document.createElement("div");
+  user.className="msg user";
+  user.textContent=question;
+  messages.appendChild(user);
+
+  const reply=document.createElement("div");
+  reply.className="msg bot";
+  reply.textContent="I'm ready! My AI engine will be connected in the next development step.";
+  messages.appendChild(reply);
+
+  input.value="";
+  messages.scrollTop=messages.scrollHeight;
+});
+</script>
+</body>
+</html>
